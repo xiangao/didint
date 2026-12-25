@@ -7,10 +7,10 @@ interference, following Xu (2023, 2026).
 
 ## What this package does
 
-Standard DiD assumes one unit’s outcome does not depend on another
-unit’s treatment. That is often too strong for spatial policies. A
-treated municipality can affect nearby municipalities, so the estimand
-has to say what exposure level is being compared.
+Suppose we treat one municipality. What happens in the municipality next
+door? In the usual DiD calculation we assume that treating the first has
+no effect on the second. If it does we have to specify the two levels of
+exposure we want to compare.
 
 `didint` implements the doubly robust estimators of Ruonan Xu:
 
