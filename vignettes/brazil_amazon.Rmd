@@ -19,15 +19,13 @@ knitr::opts_chunk$set(
 )
 ```
 
-This vignette walks through Section III of Xu (2026): the empirical
-application to Brazil's *Lista de Municípios Prioritários* — a
-federal "Priority List" of Amazon municipalities placed under stricter
-environmental monitoring and enforcement starting in 2008. The same
-deforestation-control policy has been studied non-causally and with
-canonical DiD by Assunção, McMillan, Murphy and
-Souza-Rodrigues (2023, *RES*); Xu uses the staggered DR estimator with
-spatial interference to estimate direct effects at the municipality
-level while accounting for spillovers across borders.
+In 2008 Brazil stepped up environmental monitoring and enforcement for the Amazon
+municipalities on its *Lista de Municípios Prioritários*. How much did deforestation fall in
+a municipality on this “Priority List”? What if the municipalities next door were also on
+the list? Assunção, McMillan, Murphy and Souza-Rodrigues (2023, *RES*) studied this policy
+using descriptive comparisons and conventional DiD. We’ll repeat the calculation in Section
+III of Xu (2026). Xu estimates direct effects allowing for spillovers across borders, using
+a doubly robust estimator with staggered entry.
 
 The vignette is `eval = FALSE` because the original data are large and
 not part of the package. You can reproduce every chunk after
@@ -167,9 +165,10 @@ ggplot(plot_df, aes(time, estimate, colour = Exposure,
 
 ## Comparison with Xu (2026)
 
-Xu's Figure 1 reports four-year average direct effects of approximately
-**−0.83 pp at g = 1** and **−1.11 pp at g = 0**, against a baseline of
-about 1.76 pp deforestation in 2007 for Priority municipalities.
+To get an idea of the magnitudes take a Priority municipality with the 2007 average of about
+1.76 pp of deforestation. How much of a reduction are we talking about relative to 1.76?
+From Figure 1 of Xu we get four-year averages of approximately **−0.83 pp at g = 1** and
+**−1.11 pp at g = 0** for the direct effect.
 
 Our `didint` reproduction:
 
@@ -179,10 +178,10 @@ Our `didint` reproduction:
 | 4-year average DATT, g = 0      | −1.11      |  ~−1.25       |
 | 4-year average DATT, g = 1      | −0.83      |  ~ +0.01      |
 
-The low-exposure direct effect (g = 0) is within sampling noise of
-Xu's reported value. The high-exposure estimate (g = 1) is off in sign
-but with very wide CIs covering zero in both versions — only 30–60
-municipalities are in the high-exposure stratum in each post-period.
+For g = 0 the difference between our estimate and Xu’s is small relative to the sampling
+error. For g = 1 I get the opposite sign. I wouldn’t make much of the sign in either
+calculation. In any one post-treatment year we have only 30–60 municipalities with high
+exposure and both intervals are wide and include zero.
 
 Likely sources of remaining discrepancy:
 
@@ -198,13 +197,10 @@ Likely sources of remaining discrepancy:
   later-cohort municipalities, which are too small for separate
   cohort-by-cohort estimation here.
 
-The takeaway is methodological rather than numerical: the package
-correctly produces DR-style direct-effect estimates with spatial
-interference under staggered adoption, scales to a 450-municipality
-panel, and yields CIs that approximately match Xu's pattern for the
-better-overlapping low-exposure stratum. To reproduce her exact numbers
-one would need the precise covariate set and trim threshold used in the
-paper.
+Can we reproduce the numbers in the paper? I can run the doubly robust estimator on the
+panel of 450 municipalities allowing for both staggered entry and interference. With more
+overlap at low exposure I get much the same pattern for the intervals for the direct
+effects. I would need Xu’s exact list of covariates and trimming cutoff to get any closer.
 
 ## References
 

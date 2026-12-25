@@ -14,11 +14,11 @@ SE is mildly conservative. Coverage 0.92–0.94 across N = 500, 1500, 3000.
 estimator recovers 2.745 — the paper's full-population estimand, not the
 within-stratum mean. Locked in by `test-2x2-zdep-estimand.R`.
 
-**Dynamic event study.** Per-period DR estimates are unbiased; the
-aggregated mean across post-periods has SE ≈ empirical SD and coverage
-0.90 (slightly under nominal, likely from the assumption that per-period
-IFs across periods are independent — they aren't, because the same units
-appear in every period).
+In the event study we see no bias in the DR estimates for the individual dates. When we
+average over the dates after treatment we get a standard error about equal to the standard
+deviation across samples but coverage of only 0.90. Why might we fall short of the nominal
+coverage? We used the same units each period but treated their influence functions in
+different periods as independent.
 
 ## Surprise finding: DR absorbs spatial structure
 
@@ -31,15 +31,13 @@ Direct diagnostic (`mean(IF_i × IF_j)` by distance bin, units 0–1 apart):
 - raw `Y_post` residual: 3.14 (vs Var = 5.10) — strong spatial correlation
 - doubly-robust IF: -0.16 (vs Var = 17.5) — essentially zero
 
-The DR machinery — inverse weighting by three propensities + regression
-adjustment — whitens the residual spatial structure when nuisances are
-correctly specified. **Conley HAC may matter more under misspecification
-or with weaker regression adjustment** (e.g., when the IPW terms don't
-adequately balance the spatial covariates).
+Here we used inverse weights from three correctly specified propensity models and adjusted
+by regression. Very little spatial correlation is left. I would be less surprised to see a
+difference with Conley HAC if we misspecified a regression or did a poor job of balancing
+the spatial covariates with IPW.
 
-This is good news for inference robustness in this setting; it also means
-that if a reviewer demands Conley SEs, you can show them they don't move
-the estimate or interval.
+In this example we can report the Conley standard errors too. We get essentially the same
+interval and of course the same estimate.
 
 ## Staggered aggregated SE — fixed via joint-IF stacking
 

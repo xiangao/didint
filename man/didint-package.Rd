@@ -6,7 +6,7 @@
 \alias{didint-package}
 \title{didint: Difference-in-Differences with Spatial Interference}
 \description{
-Doubly robust estimators for difference-in-differences when potential outcomes depend on neighbours' treatment status (spatial interference). Implements the 2x2 case of Xu (2023) and the dynamic / staggered extensions of Xu (2026), with spatial-HAC standard errors based on unit locations.
+Suppose we treat a municipality. Can this affect the outcome next door? We allow for this in DiD and use the locations to get spatial-HAC standard errors. We use the doubly robust estimators of Xu (2023) for the 2x2 case and Xu (2026) for dynamic effects and staggered adoption.
 }
 \seealso{
 Useful links:

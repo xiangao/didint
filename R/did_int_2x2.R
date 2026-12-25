@@ -17,8 +17,9 @@
 #'   \item `m_1g(z) = E[dY | z, W=1, G=g]` — outcome change for treated
 #'   \item `m_0g(z) = E[dY | z, W=0, G=g]` — outcome change for controls
 #' }
-#' The DR estimator is doubly robust: consistent if either all three
-#' propensities OR both outcome models are correctly specified.
+#' What if we misspecify one of the three propensities? We still get consistency
+#' for the DR estimate if we get both outcome regressions right. Conversely we
+#' can get the outcome regressions wrong if we get all three propensities right.
 #'
 #' Standard errors come from the empirical influence function. For
 #' spatial inference, pass `coords` and `cutoff`; SEs are then computed
